@@ -1,0 +1,409 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC15F2K60S2.H>
+   2          #include <stdio.h>
+   3          #include "ad7190.h"
+   4          
+   5          // 调试开关：1=开启调试输出，0=关闭调试输出
+   6          #define DEBUG_OUTPUT 0
+   7          
+   8          // 串口接收缓冲区
+   9          #define RX_BUFFER_SIZE 5
+  10          unsigned char rx_buffer[RX_BUFFER_SIZE];
+  11          unsigned char rx_index = 0;
+  12          bit rx_complete = 0;
+  13          unsigned char rx_timeout = 0;  // 接收超时计数器
+  14          
+  15          // P3.6控制相关变量
+  16          bit p36_low_flag = 0;
+  17          unsigned char p36_timer = 0;
+  18          
+  19          
+  20          
+  21          void Uart1_Isr(void) interrupt 4
+  22          {
+  23   1        if (TI)       //检测串口1发送中断
+  24   1        {
+  25   2          TI = 0;     //清除串口1发送中断请求位
+  26   2        }
+  27   1        if (RI)       //检测串口1接收中断
+  28   1        {
+  29   2          RI = 0;     //清除串口1接收中断请求位
+  30   2          
+  31   2          // 接收数据处理
+  32   2          rx_buffer[rx_index] = SBUF;
+  33   2          rx_index++;
+  34   2          rx_timeout = 10;  // 重置超时计数器（500ms）
+  35   2          
+  36   2          // 检查是否接收到完整命令
+  37   2          if(rx_index >= 5)
+  38   2          {
+  39   3            rx_complete = 1;
+  40   3            rx_index = 0;
+  41   3            rx_timeout = 0;
+  42   3          }
+  43   2          
+  44   2          // 防止缓冲区溢出
+  45   2          if(rx_index >= RX_BUFFER_SIZE)
+  46   2          {
+  47   3            rx_index = 0;
+  48   3            rx_timeout = 0;
+  49   3          }
+  50   2        }
+  51   1      }
+  52          
+  53          void Uart1_Init(void) //9600bps@11.0592MHz
+  54          {
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 2   
+
+  55   1        SCON = 0x50;    //8位数据,可变波特率
+  56   1        AUXR &= 0xBF;   //定时器时钟12T模式
+  57   1        AUXR &= 0xFE;   //串口1选择定时器1为波特率发生器
+  58   1        TMOD &= 0x0F;   //设置定时器模式
+  59   1        TL1 = 0xE8;     //设置定时初始值
+  60   1        TH1 = 0xFF;     //设置定时初始值
+  61   1        ET1 = 0;      //禁止定时器中断
+  62   1        TR1 = 1;      //定时器1开始计时
+  63   1        ES = 1;       //使能串口1中断
+  64   1      }
+  65          
+  66          // 串口发送字符
+  67          void SendChar(char c)
+  68          {
+  69   1          SBUF = c;
+  70   1          while(!TI);  // 等待发送完成
+  71   1          TI = 0;      // 清除发送标志
+  72   1      }
+  73          
+  74          // 串口发送字符串
+  75          void SendString(char *str)
+  76          {
+  77   1          while(*str)
+  78   1          {
+  79   2              SendChar(*str++);
+  80   2          }
+  81   1      }
+  82          
+  83          // 发送数字 - 方法1：使用sprintf（占用代码空间较大，但使用简单）
+  84          /*
+  85          void SendNumber(unsigned int num)
+  86          {
+  87              char buffer[10];
+  88              sprintf(buffer, "%u", num);  // 将数字格式化为字符串
+  89              SendString(buffer);
+  90          }
+  91          */
+  92          
+  93          // 发送数字 - 方法2：手工实现（节省代码空间，推荐用于51单片机）
+  94          void SendNumber(unsigned int num)
+  95          {
+  96   1          char buffer[6];  // 最大65535需要5位数字+结束符
+  97   1          char i = 0;
+  98   1          
+  99   1          if(num == 0)
+ 100   1          {
+ 101   2              SendChar('0');
+ 102   2              return;
+ 103   2          }
+ 104   1          
+ 105   1          // 将数字转换为字符串（倒序）
+ 106   1          while(num > 0)
+ 107   1          {
+ 108   2              buffer[i++] = (num % 10) + '0';
+ 109   2              num /= 10;
+ 110   2          }
+ 111   1          
+ 112   1          // 倒序输出
+ 113   1          while(i > 0)
+ 114   1          {
+ 115   2              SendChar(buffer[--i]);
+ 116   2          }
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 3   
+
+ 117   1      }
+ 118          
+ 119          // 发送十六进制数字
+ 120          void SendHex(unsigned char hex)
+ 121          {
+ 122   1          unsigned char high = (hex >> 4) & 0x0F;
+ 123   1          unsigned char low = hex & 0x0F;
+ 124   1          
+ 125   1          // 发送高4位
+ 126   1          if(high < 10)
+ 127   1              SendChar('0' + high);
+ 128   1          else
+ 129   1              SendChar('A' + high - 10);
+ 130   1              
+ 131   1          // 发送低4位
+ 132   1          if(low < 10)
+ 133   1              SendChar('0' + low);
+ 134   1          else
+ 135   1              SendChar('A' + low - 10);
+ 136   1      }
+ 137          
+ 138          // 定时器0初始化 - 1秒定时
+ 139          void Timer0_Init(void)
+ 140          {
+ 141   1          TMOD &= 0xF0;    // 清除定时器0模式位
+ 142   1          TMOD |= 0x01;    // 设置定时器0为16位定时器
+ 143   1          TL0 = 0x00;      // 设置定时初值
+ 144   1          TH0 = 0x4C;      // 定时器0定时50ms (11.0592MHz)
+ 145   1          ET0 = 1;         // 使能定时器0中断
+ 146   1          TR0 = 1;         // 启动定时器0
+ 147   1      }
+ 148          
+ 149          // 全局1秒标志
+ 150          bit g_1s_flag = 0;
+ 151          
+ 152          // 处理串口接收到的命令
+ 153          void ProcessCommand(void)
+ 154          {
+ 155   1        
+ 156   1        // 检查命令1: CA AA BB CC DD - 继电器吸合3秒 点火
+ 157   1        if(rx_buffer[0] == 0xCA && rx_buffer[1] == 0xAA && 
+ 158   1           rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 159   1        {
+ 160   2          P36 = 1;        // P3.6高电平 -> 三极管导通 -> 继电器吸合
+ 161   2          p36_low_flag = 1;
+ 162   2          p36_timer = 60; // 3秒 = 60 * 50ms
+ 163   2        }
+ 164   1        
+ 165   1        // 检查命令2: 15 AA BB CC DD - 继电器释放
+ 166   1        else if(rx_buffer[0] == 0x15 && rx_buffer[1] == 0xAA && 
+ 167   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 168   1        {
+ 169   2          P36 = 0;        // P3.6低电平 -> 三极管截止 -> 继电器释放
+ 170   2          p36_low_flag = 0;
+ 171   2          p36_timer = 0;
+ 172   2        }
+ 173   1        
+ 174   1        // 检查命令3: 0E AA BB CC DD - P3.5高电平 搅拌
+ 175   1        else if(rx_buffer[0] == 0x0E && rx_buffer[1] == 0xAA && 
+ 176   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 177   1        {
+ 178   2          P35 = 1;        // P3.5高电平
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 4   
+
+ 179   2        }
+ 180   1        
+ 181   1        // 检查命令4: 18 AA BB CC DD - P3.5低电平 关闭搅拌
+ 182   1        else if(rx_buffer[0] == 0x18 && rx_buffer[1] == 0xAA && 
+ 183   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 184   1        {
+ 185   2          P35 = 0;        // P3.5低电平
+ 186   2        }
+ 187   1        
+ 188   1        // 检查命令5: 0F AA BB CC DD - P3.2高电平   注水
+ 189   1        else if(rx_buffer[0] == 0x0F && rx_buffer[1] == 0xAA && 
+ 190   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 191   1        {
+ 192   2          P32 = 1;        // P3.2高电平
+ 193   2        }
+ 194   1        
+ 195   1        // 检查命令6: 19 AA BB CC DD - P3.2低电平   关闭注水
+ 196   1        else if(rx_buffer[0] == 0x19 && rx_buffer[1] == 0xAA && 
+ 197   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 198   1        {
+ 199   2          P32 = 0;        // P3.2低电平
+ 200   2        }
+ 201   1        
+ 202   1          // 检查命令5: 0C AA BB CC DD - P3.2高电平   排水
+ 203   1        else if(rx_buffer[0] == 0x0C && rx_buffer[1] == 0xAA && 
+ 204   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 205   1        {
+ 206   2          P33 = 1;        
+ 207   2        }
+ 208   1        
+ 209   1        // 检查命令6: 16 AA BB CC DD - P3.2低电平    关闭排水
+ 210   1        else if(rx_buffer[0] == 0x16 && rx_buffer[1] == 0xAA && 
+ 211   1                rx_buffer[2] == 0xBB && rx_buffer[3] == 0xCC && rx_buffer[4] == 0xDD)
+ 212   1        {
+ 213   2          P33 = 0;        
+ 214   2        }
+ 215   1      
+ 216   1      }
+ 217          
+ 218          // 定时器0中断服务程序
+ 219          void Timer0_Isr(void) interrupt 1
+ 220          {
+ 221   1          static unsigned char count = 0;
+ 222   1          
+ 223   1          TL0 = 0x00;      // 重新装载定时初值
+ 224   1          TH0 = 0x4C;      // 50ms定时
+ 225   1          
+ 226   1          count++;
+ 227   1          if(count >= 20)  // 20 * 50ms = 1000ms = 1s
+ 228   1          {
+ 229   2              count = 0;
+ 230   2              g_1s_flag = 1; // 设置1秒标志
+ 231   2          }
+ 232   1          
+ 233   1          // 继电器3秒定时控制
+ 234   1          if(p36_low_flag && p36_timer > 0)
+ 235   1          {
+ 236   2              p36_timer--;
+ 237   2              if(p36_timer == 0)
+ 238   2              {
+ 239   3                  P36 = 0;        // 3秒后继电器释放
+ 240   3                  p36_low_flag = 0;
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 5   
+
+ 241   3              }
+ 242   2          }
+ 243   1          
+ 244   1          // 串口接收超时处理
+ 245   1          if(rx_timeout > 0)
+ 246   1          {
+ 247   2              rx_timeout--;
+ 248   2              if(rx_timeout == 0 && rx_index > 0)
+ 249   2              {
+ 250   3                  rx_index = 0;  // 超时重置接收缓冲区
+ 251   3              }
+ 252   2          }
+ 253   1      }
+ 254          
+ 255          // 发送浮点数 (精度0.0000)
+ 256          void SendFloat(float num)
+ 257          {
+ 258   1          long int_part, frac_part;
+ 259   1          
+ 260   1          if(num < 0)
+ 261   1          {
+ 262   2              SendChar('-');
+ 263   2              num = -num;
+ 264   2          }
+ 265   1          
+ 266   1          int_part = (long)num;
+ 267   1          frac_part = (long)((num - int_part) * 10000);
+ 268   1          
+ 269   1          SendNumber(int_part);
+ 270   1          SendChar('.');
+ 271   1          
+ 272   1          // 输出4位小数
+ 273   1          if(frac_part < 1000) SendChar('0');
+ 274   1          if(frac_part < 100) SendChar('0');
+ 275   1          if(frac_part < 10) SendChar('0');
+ 276   1          SendNumber(frac_part);
+ 277   1      }
+ 278          
+ 279          // Send temperature to DWIN screen
+ 280          void SendTemperature(float temperature)
+ 281          {
+ 282   1          SendString("T:");
+ 283   1          SendFloat(temperature);
+ 284   1      }
+ 285          
+ 286          void main(void)
+ 287          {
+ 288   1         
+ 289   1          unsigned int timer_count = 0;
+ 290   1          
+ 291   1          // 配置P3.2, P3.3, P3.4, P3.5, P3.6为推挽输出模式
+ 292   1          P3M1 &= ~0x7C;  // P3.2~P3.6的M1位清0 (bit2,3,4,5,6)
+ 293   1          P3M0 |= 0x7C;   // P3.2~P3.6的M0位置1 (推挽输出)
+ 294   1          
+ 295   1          // 测试：P3.2~P3.6都输出低电平
+ 296   1          P32 = 0;
+ 297   1          P33 = 0;
+ 298   1          P34 = 0;
+ 299   1          P35 = 0;
+ 300   1          P36 = 0;
+ 301   1          
+ 302   1          
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 6   
+
+ 303   1          
+ 304   1          Timer0_Init();   // 初始化定时器0
+ 305   1          Uart1_Init();    // 初始化串口1
+ 306   1          EA = 1;          // 开启总中断
+ 307   1          
+ 308   1         
+ 309   1          
+ 310   1          // 初始化AD7190
+ 311   1          while(AD7190_Init() == 0)
+ 312   1          {
+ 313   2              // 等待1秒后重试
+ 314   2              if(g_1s_flag)
+ 315   2              {
+ 316   3                  g_1s_flag = 0;
+ 317   3              }
+ 318   2          }
+ 319   1          
+ 320   1          // 配置AD7190用于RTD温度测量（连续转换模式）
+ 321   1          AD7190_RTD_Config();
+ 322   1          
+ 323   1          while(1)
+ 324   1          {
+ 325   2              // 处理串口接收命令
+ 326   2              if(rx_complete)
+ 327   2              {
+ 328   3                  rx_complete = 0;
+ 329   3                  ProcessCommand();
+ 330   3              }
+ 331   2              
+ 332   2              // 等待1秒定时器标志  
+ 333   2              if(g_1s_flag)
+ 334   2              {
+ 335   3                  g_1s_flag = 0;
+ 336   3                
+ 337   3                  
+ 338   3                  // 读取和处理温度数据
+ 339   3                  {
+ 340   4                      unsigned long adc_value;
+ 341   4                        unsigned long adc_data_24bit;
+ 342   4                      float diff_voltage;
+ 343   4                      float r_pt1000;
+ 344   4                      float temperature;
+ 345   4                      
+ 346   4                      adc_value = AD7190_Get_ADC_Data();
+ 347   4                      adc_data_24bit = (adc_value >> 8) & 0xFFFFFF;
+ 348   4                      
+ 349   4                      // 双极性模式下的电压计算
+ 350   4                      if(adc_data_24bit >= 0x800000)
+ 351   4                      {
+ 352   5                          // 正电压
+ 353   5                          diff_voltage = ((float)(adc_data_24bit - 0x800000) / 8388608.0) * 1.25;
+ 354   5                      }
+ 355   4                      else
+ 356   4                      {
+ 357   5                          // 负电压
+ 358   5                          diff_voltage = -((float)(0x800000 - adc_data_24bit) / 8388608.0) * 1.25;
+ 359   5                      }
+ 360   4                      
+ 361   4                      // 计算PT1000电阻
+ 362   4                      r_pt1000 = AD7190_CalculateRTDResistance(diff_voltage);
+ 363   4                      
+ 364   4                      // 计算温度（使用简化公式）
+C51 COMPILER V9.60.7.0   MAIN                                                              12/06/2025 16:08:21 PAGE 7   
+
+ 365   4                      temperature = AD7190_ConvertToTemperature(r_pt1000);
+ 366   4                      
+ 367   4                      // 发送温度到迪文串口屏
+ 368   4                      SendTemperature(temperature);
+ 369   4                  }
+ 370   3                  
+ 371   3              }
+ 372   2          }
+ 373   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1051    ----
+   CONSTANT SIZE    =      3    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      9      48
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      3    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

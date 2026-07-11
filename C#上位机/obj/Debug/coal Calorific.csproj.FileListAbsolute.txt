@@ -1,0 +1,14 @@
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Debug\coal Calorific.exe.config
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Debug\coal Calorific.exe
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Debug\coal Calorific.pdb
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.csproj.AssemblyReference.cache
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal_Calorific.Properties.Resources.resources
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.csproj.GenerateResource.cache
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.csproj.CoreCompileInputs.cache
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.exe
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.pdb
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Debug\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Debug\coal Calorific.application
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.application
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Debug\coal Calorific.exe.config

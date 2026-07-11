@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SystemSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <HeatCapacity>10434.66</HeatCapacity>
+  <StandardCalorificValue>26470</StandardCalorificValue>
+  <WaterInjectionTime>40</WaterInjectionTime>
+  <DrainTime>60</DrainTime>
+  <AdditiveHeat>16200</AdditiveHeat>
+  <IgnitionHeat>150</IgnitionHeat>
+  <ExperimentTime>15</ExperimentTime>
+  <CoalSampleId>001</CoalSampleId>
+  <CoalSampleWeight>1</CoalSampleWeight>
+  <CoalSulfur>0</CoalSulfur>
+  <CoalHydrogen>3</CoalHydrogen>
+  <CoalTotalMoisture>5</CoalTotalMoisture>
+  <CoalAnalysisMoisture>1</CoalAnalysisMoisture>
+  <CoalAdditiveWeight>0</CoalAdditiveWeight>
+</SystemSettings>

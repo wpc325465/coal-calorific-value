@@ -1,0 +1,40 @@
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.csproj.AssemblyReference.cache
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal_Calorific.Properties.Resources.resources
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.csproj.GenerateResource.Cache
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Release\coal Calorific.exe.config
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Release\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Release\coal Calorific.application
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Release\coal Calorific.exe
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\bin\Release\coal Calorific.pdb
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.csproj.CoreCompileInputs.cache
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.application
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.exe
+C:\Users\wpc\Desktop\项目\51单片机\swj\coal Calorific\obj\Release\coal Calorific.pdb
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\bin\Release\coal Calorific.exe.config
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\bin\Release\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\bin\Release\coal Calorific.application
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\bin\Release\coal Calorific.exe
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\bin\Release\coal Calorific.pdb
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.csproj.AssemblyReference.cache
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal_Calorific.Properties.Resources.resources
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.csproj.GenerateResource.cache
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.csproj.CoreCompileInputs.cache
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.application
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.exe
+C:\Users\wpc\Desktop\煤炭发热量项目总和\上位机\C#上位机程序\coal Calorific\obj\Release\coal Calorific.pdb
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\bin\Release\coal Calorific.exe.config
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\bin\Release\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\bin\Release\coal Calorific.application
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\bin\Release\coal Calorific.exe
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\bin\Release\coal Calorific.pdb
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.csproj.AssemblyReference.cache
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.exe.config
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal_Calorific.Properties.Resources.resources
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.csproj.GenerateResource.cache
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.csproj.CoreCompileInputs.cache
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.exe.manifest
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.application
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.exe
+C:\Users\wpc\Desktop\煤炭发热量项目总和\C#上位机程序\coal Calorific\obj\Release\coal Calorific.pdb

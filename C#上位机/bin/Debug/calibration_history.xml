@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfCalibrationResult xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CalibrationResult>
+    <SampleId>001</SampleId>
+    <SampleWeight>1</SampleWeight>
+    <HeatCapacity>8626.98498433618</HeatCapacity>
+    <StandardCalorific>26470</StandardCalorific>
+    <TemperatureRise>3.0856666666666657</TemperatureRise>
+    <TestTime>2025-11-29T00:22:02.6803687+08:00</TestTime>
+    <IsSelected>false</IsSelected>
+  </CalibrationResult>
+  <CalibrationResult>
+    <SampleId>001</SampleId>
+    <SampleWeight>1</SampleWeight>
+    <HeatCapacity>66411.642411640569</HeatCapacity>
+    <StandardCalorific>26470</StandardCalorific>
+    <TemperatureRise>0.40083333333334448</TemperatureRise>
+    <TestTime>2025-11-29T14:25:23.2198828+08:00</TestTime>
+    <IsSelected>false</IsSelected>
+  </CalibrationResult>
+  <CalibrationResult>
+    <SampleId>003</SampleId>
+    <SampleWeight>1</SampleWeight>
+    <HeatCapacity>13310</HeatCapacity>
+    <StandardCalorific>26470</StandardCalorific>
+    <TemperatureRise>2</TemperatureRise>
+    <TestTime>2025-11-30T16:10:43.2801254+08:00</TestTime>
+    <IsSelected>false</IsSelected>
+  </CalibrationResult>
+  <CalibrationResult>
+    <SampleId>001</SampleId>
+    <SampleWeight>1</SampleWeight>
+    <HeatCapacity>66550.000000000233</HeatCapacity>
+    <StandardCalorific>26470</StandardCalorific>
+    <TemperatureRise>0.39999999999999858</TemperatureRise>
+    <TestTime>2025-12-05T21:14:20.0061598+08:00</TestTime>
+    <IsSelected>false</IsSelected>
+  </CalibrationResult>
+</ArrayOfCalibrationResult>

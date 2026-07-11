@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfCoalTestRecord xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CoalTestRecord>
+    <SampleId>001</SampleId>
+    <TestTime>2025-11-30T13:55:44.4464038+08:00</TestTime>
+    <SampleWeight>1</SampleWeight>
+    <Sulfur>0.5</Sulfur>
+    <Hydrogen>3</Hydrogen>
+    <TotalMoisture>5</TotalMoisture>
+    <AnalysisMoisture>1</AnalysisMoisture>
+    <Qb_ad>41623.244409572369</Qb_ad>
+    <Qgr_ad>41509.597218517054</Qgr_ad>
+    <Qgr_d>41928.886079310156</Qgr_d>
+    <Qnet_v_ad>40868.597218517054</Qnet_v_ad>
+    <Qnet_v_ar>39124.411472314343</Qnet_v_ar>
+  </CoalTestRecord>
+  <CoalTestRecord>
+    <SampleId>002</SampleId>
+    <TestTime>2025-11-30T14:27:24.6857101+08:00</TestTime>
+    <SampleWeight>1</SampleWeight>
+    <Sulfur>0.5</Sulfur>
+    <Hydrogen>3</Hydrogen>
+    <TotalMoisture>5</TotalMoisture>
+    <AnalysisMoisture>1</AnalysisMoisture>
+    <Qb_ad>31162.527788675317</Qb_ad>
+    <Qgr_ad>31065.617744213436</Qgr_ad>
+    <Qgr_d>31379.411862841855</Qgr_d>
+    <Qnet_v_ad>30424.617744213436</Qnet_v_ad>
+    <Qnet_v_ar>29102.41096666946</Qnet_v_ar>
+  </CoalTestRecord>
+</ArrayOfCoalTestRecord>

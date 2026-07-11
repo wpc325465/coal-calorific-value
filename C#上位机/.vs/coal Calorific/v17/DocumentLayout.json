@@ -1,0 +1,256 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|c:\\users\\wpc\\desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\c#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal calorific\\calibrationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:calibrationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\calibrationdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:calibrationdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\coalparametersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:coalparametersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\serialportmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:serialportmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\dataprocessingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:dataprocessingform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\coalparametersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:coalparametersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\calibrationresultform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:calibrationresultform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\calibrationresultform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:calibrationresultform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\calibrationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:calibrationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\heatcapacityqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:heatcapacityqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\historyqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:historyqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\historyqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:historyqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\historymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:historymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\heatcapacityqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A890F595-924B-4979-8374-64A4A663879E}|coal Calorific.csproj|solutionrelative:heatcapacityqueryform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SerialPortManager.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\SerialPortManager.cs",
+              "RelativeDocumentMoniker": "SerialPortManager.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\SerialPortManager.cs",
+              "RelativeToolTip": "SerialPortManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:51:27.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CalibrationData.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationData.cs",
+              "RelativeDocumentMoniker": "CalibrationData.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationData.cs",
+              "RelativeToolTip": "CalibrationData.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAIA2wBIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T08:47:53.017Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CalibrationForm.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationForm.cs",
+              "RelativeDocumentMoniker": "CalibrationForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationForm.cs",
+              "RelativeToolTip": "CalibrationForm.cs",
+              "ViewState": "AgIAAJ8BAAAAAAAAAAAAwAoAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:51:59.084Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CoalParametersForm.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CoalParametersForm.cs",
+              "RelativeDocumentMoniker": "CoalParametersForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CoalParametersForm.cs",
+              "RelativeToolTip": "CoalParametersForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T08:43:38.875Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CoalParametersForm.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CoalParametersForm.cs",
+              "RelativeDocumentMoniker": "CoalParametersForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\\u4E0A\u4F4D\u673A\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CoalParametersForm.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "..\\..\\\u4E0A\u4F4D\u673A\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CoalParametersForm.cs [\u8BBE\u8BA1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T08:43:39.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DataProcessingForm.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\DataProcessingForm.cs",
+              "RelativeDocumentMoniker": "DataProcessingForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\DataProcessingForm.cs",
+              "RelativeToolTip": "DataProcessingForm.cs",
+              "ViewState": "AgIAALQAAAAAAAAAAAAYwCEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T08:43:58.498Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CalibrationResultForm.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationResultForm.cs",
+              "RelativeDocumentMoniker": "CalibrationResultForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationResultForm.cs",
+              "RelativeToolTip": "CalibrationResultForm.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAgwAYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T08:43:18.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CalibrationResultForm.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationResultForm.cs",
+              "RelativeDocumentMoniker": "CalibrationResultForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\\u4E0A\u4F4D\u673A\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationResultForm.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "..\\..\\\u4E0A\u4F4D\u673A\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationResultForm.cs [\u8BBE\u8BA1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T08:43:16.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HistoryQueryForm.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HistoryQueryForm.cs",
+              "RelativeDocumentMoniker": "HistoryQueryForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HistoryQueryForm.cs",
+              "RelativeToolTip": "HistoryQueryForm.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAYwAgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:51:00.321Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "HistoryQueryForm.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HistoryQueryForm.cs",
+              "RelativeDocumentMoniker": "HistoryQueryForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u9879\u76EE\\51\u5355\u7247\u673A\\swj\\coal Calorific\\HistoryQueryForm.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "..\\..\\..\\\u9879\u76EE\\51\u5355\u7247\u673A\\swj\\coal Calorific\\HistoryQueryForm.cs [\u8BBE\u8BA1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:50:58.221Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "HeatCapacityQueryForm.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HeatCapacityQueryForm.cs",
+              "RelativeDocumentMoniker": "HeatCapacityQueryForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HeatCapacityQueryForm.cs",
+              "RelativeToolTip": "HeatCapacityQueryForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAswAcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:50:46.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CalibrationForm.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationForm.cs",
+              "RelativeDocumentMoniker": "CalibrationForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\\u4E0A\u4F4D\u673A\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationForm.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "..\\..\\\u4E0A\u4F4D\u673A\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\CalibrationForm.cs [\u8BBE\u8BA1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:50:26.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:51:46.053Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "HistoryManager.cs",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HistoryManager.cs",
+              "RelativeDocumentMoniker": "HistoryManager.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HistoryManager.cs",
+              "RelativeToolTip": "HistoryManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:50:54.298Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "HeatCapacityQueryForm.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "C:\\Users\\wpc\\Desktop\\\u7164\u70AD\u53D1\u70ED\u91CF\u9879\u76EE\u603B\u548C\\C#\u4E0A\u4F4D\u673A\u7A0B\u5E8F\\coal Calorific\\HeatCapacityQueryForm.cs",
+              "RelativeDocumentMoniker": "HeatCapacityQueryForm.cs",
+              "ToolTip": "C:\\Users\\wpc\\Desktop\\\u9879\u76EE\\51\u5355\u7247\u673A\\swj\\coal Calorific\\HeatCapacityQueryForm.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "..\\..\\..\\\u9879\u76EE\\51\u5355\u7247\u673A\\swj\\coal Calorific\\HeatCapacityQueryForm.cs [\u8BBE\u8BA1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T02:50:42.913Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

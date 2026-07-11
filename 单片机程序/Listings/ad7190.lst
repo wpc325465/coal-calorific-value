@@ -1,0 +1,466 @@
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE AD7190
+OBJECT MODULE PLACED IN .\Objects\ad7190.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ad7190.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\ad
+                    -7190.lst) TABS(2) OBJECT(.\Objects\ad7190.obj)
+
+line level    source
+
+   1          #include "ad7190.h"
+   2          // 注意：51单片机通常没有标准math.h库，使用简化计算避免sqrt函数
+   3          
+   4          // 延时函数
+   5          void Delay_us(unsigned int us)
+   6          {
+   7   1          unsigned int i;
+   8   1          while(us--)
+   9   1          {
+  10   2              for(i = 0; i < 2; i++); // 减少延时，提高SPI速率 (11.0592MHz)
+  11   2          }
+  12   1      }
+  13          
+  14          void Delay_ms(unsigned int ms)
+  15          {
+  16   1          unsigned int i;
+  17   1          while(ms--)
+  18   1          {
+  19   2              for(i = 0; i < 1000; i++); // 大约1ms延时
+  20   2          }
+  21   1      }
+  22          
+  23          // SPI初始化 - 模式3 (CPOL=1, CPHA=1)
+  24          void AD7190_SPI_Init(void)
+  25          {
+  26   1          // 设置SPI引脚为推挽输出
+  27   1          P1M1 &= ~0xC0; // P1.6, P1.7清零
+  28   1          P1M0 |= 0xC0;  // P1.6, P1.7置1 (推挽输出)
+  29   1          
+  30   1          // 设置MISO为输入
+  31   1          P5M1 |= 0x10;  // P5.4置1
+  32   1          P5M0 &= ~0x10; // P5.4清零 (高阻输入)
+  33   1          
+  34   1          // 初始化SPI引脚状态 (模式3: CPOL=1, CPHA=1)
+  35   1          AD7190_SCLK = 1; // 空闲时时钟为高电平
+  36   1          AD7190_DIN = 1;  // 数据线拉高
+  37   1      }
+  38          
+  39          // SPI读写一个字节 - 模式3
+  40          unsigned char AD7190_SPI_ReadWrite(unsigned char dat)
+  41          {
+  42   1          unsigned char i;
+  43   1          unsigned char read_dat = 0;
+  44   1          
+  45   1          for(i = 0; i < 8; i++)
+  46   1          {
+  47   2              // 模式3: 在时钟下降沿设置数据
+  48   2              AD7190_SCLK = 0;
+  49   2              
+  50   2              // 发送数据 (MSB先行)
+  51   2              if(dat & 0x80)
+  52   2                  AD7190_DIN = 1;
+  53   2              else
+  54   2                  AD7190_DIN = 0;
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 2   
+
+  55   2              
+  56   2              dat <<= 1;
+  57   2              // 减少延时
+  58   2              
+  59   2              // 模式3: 在时钟上升沿读取数据
+  60   2              AD7190_SCLK = 1;
+  61   2              
+  62   2              read_dat <<= 1;
+  63   2              if(AD7190_DOUT)
+  64   2                  read_dat |= 0x01;
+  65   2                  
+  66   2              // 减少延时
+  67   2          }
+  68   1          
+  69   1          return read_dat;
+  70   1      }
+  71          
+  72          // 专用于连续读取模式的SPI读取函数 - DIN保持低电平
+  73          unsigned char AD7190_SPI_ReadWrite_ContinuousMode(void)
+  74          {
+  75   1          unsigned char i;
+  76   1          unsigned char read_dat = 0;
+  77   1          
+  78   1          // 在连续读取模式下，DIN必须保持低电平
+  79   1          AD7190_DIN = 0;
+  80   1          
+  81   1          for(i = 0; i < 8; i++)
+  82   1          {
+  83   2              // 模式3: 时钟下降沿
+  84   2              AD7190_SCLK = 0;
+  85   2              // 减少延时
+  86   2              
+  87   2              // 模式3: 在时钟上升沿读取数据
+  88   2              AD7190_SCLK = 1;
+  89   2              
+  90   2              read_dat <<= 1;
+  91   2              if(AD7190_DOUT)
+  92   2                  read_dat |= 0x01;
+  93   2                  
+  94   2              // 减少延时
+  95   2          }
+  96   1          
+  97   1          return read_dat;
+  98   1      }
+  99          
+ 100          // AD7190复位
+ 101          void AD7190_Reset(void)
+ 102          {
+ 103   1          unsigned char i;
+ 104   1          
+ 105   1          // 发送40个连续的1来复位AD7190
+ 106   1          // 先发送一个字节的0x01，然后发送6个0xFF (总共49个1)
+ 107   1          AD7190_SPI_ReadWrite(0x01);
+ 108   1          for(i = 0; i < 6; i++)
+ 109   1          {
+ 110   2              AD7190_SPI_ReadWrite(0xFF);
+ 111   2          }
+ 112   1          
+ 113   1          // 复位后等待更长时间
+ 114   1          Delay_ms(50);
+ 115   1      }
+ 116          
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 3   
+
+ 117          // 等待RDY信号变低
+ 118          void AD7190_WaitRdyGoLow(void)
+ 119          {
+ 120   1          unsigned int timeout = 0xFFFF;
+ 121   1          
+ 122   1          while(AD7190_DOUT && timeout--)
+ 123   1          {
+ 124   2              Delay_us(10);
+ 125   2          }
+ 126   1          
+ 127   1          // 如果超时，可能有问题
+ 128   1          if(timeout == 0)
+ 129   1          {
+ 130   2              // 超时了，RDY信号一直为高
+ 131   2              // 这里可以添加错误处理
+ 132   2          }
+ 133   1      }
+ 134          
+ 135          // 写寄存器 (注意大小端问题)
+ 136          void AD7190_SetRegisterValue(unsigned char registerAddress, unsigned long registerValue, unsigned char byt
+             -esNumber)
+ 137          {
+ 138   1          unsigned char writeCommand[5] = {0, 0, 0, 0, 0};
+ 139   1          unsigned char i;
+ 140   1          
+ 141   1          writeCommand[0] = AD7190_COMM_WRITE | AD7190_COMM_ADDR(registerAddress);
+ 142   1          
+ 143   1          // 高字节先发送 (大端模式)
+ 144   1          for(i = 0; i < bytesNumber; i++)
+ 145   1          {
+ 146   2              writeCommand[i + 1] = (unsigned char)(registerValue >> ((bytesNumber - 1 - i) * 8));
+ 147   2          }
+ 148   1          
+ 149   1          // 发送命令和数据
+ 150   1          for(i = 0; i <= bytesNumber; i++)
+ 151   1          {
+ 152   2              AD7190_SPI_ReadWrite(writeCommand[i]);
+ 153   2          }
+ 154   1      }
+ 155          
+ 156          // 读寄存器 (注意大小端问题)
+ 157          unsigned long AD7190_GetRegisterValue(unsigned char registerAddress, unsigned char bytesNumber)
+ 158          {
+ 159   1          unsigned char address;
+ 160   1          unsigned long buffer = 0;
+ 161   1          unsigned char i;
+ 162   1          unsigned char read_dat;
+ 163   1          
+ 164   1          address = AD7190_COMM_READ | AD7190_COMM_ADDR(registerAddress);
+ 165   1          
+ 166   1          // 发送读命令
+ 167   1          AD7190_SPI_ReadWrite(address);
+ 168   1          
+ 169   1          // 读取数据 (高字节先接收)
+ 170   1          for(i = 0; i < bytesNumber; i++)
+ 171   1          {
+ 172   2              read_dat = AD7190_SPI_ReadWrite(0xFF);
+ 173   2              buffer = (buffer << 8) + read_dat;
+ 174   2          }
+ 175   1          
+ 176   1          return buffer;
+ 177   1      }
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 4   
+
+ 178          
+ 179          // AD7190初始化
+ 180          unsigned char AD7190_Init(void)
+ 181          {
+ 182   1          unsigned long regVal = 0;
+ 183   1          
+ 184   1          AD7190_SPI_Init();
+ 185   1          AD7190_Reset();
+ 186   1          
+ 187   1          // 等待至少500us
+ 188   1          Delay_ms(10); // 增加延时到10ms
+ 189   1          
+ 190   1          // 读取ID寄存器
+ 191   1          regVal = AD7190_GetRegisterValue(AD7190_REG_ID, 1);
+ 192   1          
+ 193   1          // 添加调试信息
+ 194   1          // 这里可以通过串口输出读取到的ID值进行调试
+ 195   1          
+ 196   1          if((regVal & AD7190_ID_MASK) == ID_AD7190)
+ 197   1          {
+ 198   2              return 1; // 初始化成功
+ 199   2          }
+ 200   1          else
+ 201   1          {
+ 202   2              return 0; // 初始化失败
+ 203   2          }
+ 204   1      }
+ 205          
+ 206          // RTD温度测量配置 - 测量AIN1-AIN2差分电压
+ 207          void AD7190_RTD_Config(void)
+ 208          {
+ 209   1          unsigned long mode_reg = 0;
+ 210   1          unsigned long conf_reg = 0;
+ 211   1          
+ 212   1          // 模式寄存器配置 - 连续转换模式
+ 213   1          mode_reg = AD7190_MODE_SEL(AD7190_MODE_CONT) |      // 连续转换模式
+ 214   1                     AD7190_MODE_DAT_STA |                    // 包含状态信息
+ 215   1                     AD7190_MODE_CLKSRC(AD7190_CLK_INT) |     // 内部时钟
+ 216   1                     AD7190_MODE_SINC3 |                      // SINC3滤波器
+ 217   1                     AD7190_MODE_RATE(480);                   // 采样率约10Hz
+ 218   1          
+ 219   1          // 配置寄存器设置 - 测量AIN1-AIN2差分电压
+ 220   1          conf_reg = AD7190_CONF_CHOP |                       // 使能斩波，减少噪声
+ 221   1                     AD7190_CONF_REFSEL0 |                    // 外部基准REFIN1 (1.25V)
+ 222   1                     AD7190_CONF_BIPOLAR |                    // 双极性模式（-1.25V到+1.25V）
+ 223   1                     AD7190_CONF_CHAN(AD7190_CH_AIN1P_AIN2M) | // AIN1(+) - AIN2(-)
+ 224   1                     AD7190_CONF_GAIN(AD7190_CONF_GAIN_1) |   // 增益1（满量程±1.25V）
+ 225   1                     AD7190_CONF_BUF;                         // 使能输入缓冲器
+ 226   1          
+ 227   1          // 写入寄存器
+ 228   1          AD7190_SetRegisterValue(AD7190_REG_MODE, mode_reg, 3);
+ 229   1          AD7190_SetRegisterValue(AD7190_REG_CONF, conf_reg, 3);
+ 230   1          
+ 231   1          // 等待配置生效
+ 232   1          Delay_ms(200);
+ 233   1          
+ 234   1          // 启动连续读取模式
+ 235   1          AD7190_Continuous_ReadData(1);
+ 236   1          
+ 237   1          // 在连续读取模式下，DIN保持低电平
+ 238   1          AD7190_DIN = 0;
+ 239   1      }
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 5   
+
+ 240          
+ 241          // 使能连续读取模式
+ 242          void AD7190_Continuous_ReadData(unsigned char cread)
+ 243          {
+ 244   1          unsigned char registerWord = 0;
+ 245   1          
+ 246   1          if(cread == 1)
+ 247   1          {
+ 248   2              registerWord = 0x5C; // 连续读取数据寄存器
+ 249   2          }
+ 250   1          else
+ 251   1          {
+ 252   2              AD7190_WaitRdyGoLow();
+ 253   2              registerWord = 0x58; // 单次读取
+ 254   2          }
+ 255   1          
+ 256   1          AD7190_SPI_ReadWrite(registerWord);
+ 257   1      }
+ 258          
+ 259          // 获取ADC数据 (连续读取模式)
+ 260          unsigned long AD7190_Get_ADC_Data(void)
+ 261          {
+ 262   1          unsigned char reg_dat[4] = {0};
+ 263   1          unsigned long result = 0;
+ 264   1          unsigned char i;
+ 265   1          
+ 266   1          AD7190_WaitRdyGoLow();
+ 267   1          
+ 268   1          // 连续读取模式下，直接读取4字节数据，不需要发送命令
+ 269   1          // 重要：保持DIN为低电平，只提供时钟信号
+ 270   1          for(i = 0; i < 4; i++)
+ 271   1          {
+ 272   2              reg_dat[i] = AD7190_SPI_ReadWrite_ContinuousMode();
+ 273   2          }
+ 274   1          
+ 275   1          // 组合成32位数据 (大端模式)
+ 276   1          result = ((unsigned long)reg_dat[0] << 24) | 
+ 277   1                   ((unsigned long)reg_dat[1] << 16) | 
+ 278   1                   ((unsigned long)reg_dat[2] << 8) | 
+ 279   1                   reg_dat[3];
+ 280   1          
+ 281   1          return result;
+ 282   1      }
+ 283          
+ 284          // 单次读取ADC数据 (用于调试)
+ 285          unsigned long AD7190_SingleRead(void)
+ 286          {
+ 287   1          unsigned char address;
+ 288   1          unsigned char reg_dat[4] = {0};
+ 289   1          unsigned long result = 0;
+ 290   1          unsigned char i;
+ 291   1          
+ 292   1          // 等待转换完成
+ 293   1          AD7190_WaitRdyGoLow();
+ 294   1          
+ 295   1          // 发送读数据寄存器命令
+ 296   1          address = AD7190_COMM_READ | AD7190_COMM_ADDR(AD7190_REG_DATA);
+ 297   1          AD7190_SPI_ReadWrite(address);
+ 298   1          
+ 299   1          // 读取4字节数据
+ 300   1          for(i = 0; i < 4; i++)
+ 301   1          {
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 6   
+
+ 302   2              reg_dat[i] = AD7190_SPI_ReadWrite(0xFF);
+ 303   2          }
+ 304   1          
+ 305   1          // 组合成32位数据
+ 306   1          result = ((unsigned long)reg_dat[0] << 24) | 
+ 307   1                   ((unsigned long)reg_dat[1] << 16) | 
+ 308   1                   ((unsigned long)reg_dat[2] << 8) | 
+ 309   1                   reg_dat[3];
+ 310   1          
+ 311   1          return result;
+ 312   1      }
+ 313          
+ 314          // 计算PT1000电阻值（根据惠斯通电桥原理）
+ 315          // 电路结构：
+ 316          //   参考臂：R14(1k) + R13(1k) 分压，中点A6=1.25V连接到AIN1
+ 317          //   测量臂：PT1000 + R12(1k) 分压，中点连接到AIN2
+ 318          //   激励电压：2.5V和AGND
+ 319          // 根据电压分配器原理：V_AIN2 = 2.5V × R12 / (R_PT1000 + R12)
+ 320          // 因此：R_PT1000 = R12 × (2.5V - V_AIN2) / V_AIN2
+ 321          // 参数：diff_voltage = AIN1 - AIN2 (单位：V)
+ 322          // 返回：PT1000电阻值（单位：Ω）
+ 323          float AD7190_CalculateRTDResistance(float diff_voltage)
+ 324          {
+ 325   1          float v_ain2;           // AIN2的电压
+ 326   1          float v_ain1 = 1.25f;   // AIN1的参考电压（来自分压电路）
+ 327   1          float v_supply = 2.5f;  // 电源电压
+ 328   1          float r12 = 1000.0f;    // 激励电阻R12 (1kΩ)
+ 329   1          float r_pt1000;         // PT1000电阻值
+ 330   1          
+ 331   1          // 计算AIN2的电压
+ 332   1          v_ain2 = v_ain1 - diff_voltage;
+ 333   1          
+ 334   1          // 根据惠斯通电桥的电压分配器原理计算PT1000电阻
+ 335   1          // V_AIN2 = 2.5V × R12 / (R_PT1000 + R12)
+ 336   1          // 变换得到：R_PT1000 = R12 × (2.5V - V_AIN2) / V_AIN2
+ 337   1          if(v_ain2 > 0.001f)  // 避免除零
+ 338   1          {
+ 339   2              r_pt1000 = r12 * (v_supply - v_ain2) / v_ain2;
+ 340   2          }
+ 341   1          else
+ 342   1          {
+ 343   2              r_pt1000 = 1000.0f; // 默认值（0°C时的电阻）
+ 344   2          }
+ 345   1          
+ 346   1          return r_pt1000;
+ 347   1      }
+ 348          
+ 349          // PT1000电阻转温度（简化公式，支持负温度，在-20°C到100°C范围内精度较好）
+ 350          // 参数：r_pt1000 - PT1000电阻值（单位：Ω）
+ 351          // 返回：温度值（单位：°C，可为负值）
+ 352          float AD7190_ConvertToTemperature(float r_pt1000)
+ 353          {
+ 354   1          float temperature;
+ 355   1          float r0 = 1000.0f;  // PT1000在0°C时的电阻值
+ 356   1          float alpha = 0.00385f; // PT1000的温度系数（简化值）
+ 357   1          
+ 358   1          // 简化公式：R(t) = R0 × (1 + α × t)
+ 359   1          // 因此：t = (R(t) / R0 - 1) / α
+ 360   1          temperature = (r_pt1000 / r0 - 1.0f) / alpha;
+ 361   1          
+ 362   1          return temperature;
+ 363   1      }
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 7   
+
+ 364          
+ 365          //// 简单的平方根函数（用于51单片机，避免使用math.h）
+ 366          //// 使用牛顿迭代法
+ 367          //static float simple_sqrt(float x)
+ 368          //{
+ 369          //    float guess = x / 2.0f;
+ 370          //    float prev_guess;
+ 371          //    unsigned char i;
+ 372          //    
+ 373          //    if(x <= 0.0f) return 0.0f;
+ 374          //    
+ 375          //    // 迭代5次通常足够精确
+ 376          //    for(i = 0; i < 5; i++)
+ 377          //    {
+ 378          //        prev_guess = guess;
+ 379          //        guess = (guess + x / guess) / 2.0f;
+ 380          //        // 如果变化很小，提前退出
+ 381          //        if((guess - prev_guess) < 0.001f && (guess - prev_guess) > -0.001f)
+ 382          //            break;
+ 383          //    }
+ 384          //    
+ 385          //    return guess;
+ 386          //}
+ 387          
+ 388          // 更精确的PT1000温度计算（Callendar-Van Dusen方程，0-850°C）
+ 389          //// 参数：r_pt1000 - PT1000电阻值（单位：Ω）
+ 390          //// 返回：温度值（单位：°C）
+ 391          //float AD7190_ConvertToTemperature_Precise(float r_pt1000)
+ 392          //{
+ 393          //    float temperature;
+ 394          //    float r0 = 1000.0f;  // PT1000在0°C时的电阻值
+ 395          //    float a = 3.9083e-3f;  // A系数
+ 396          //    float b = -5.775e-7f;  // B系数
+ 397          //    float ratio;
+ 398          //    
+ 399          //    ratio = r_pt1000 / r0;
+ 400          //    
+ 401          //    // 对于0°C到850°C：R(t) = R0 × (1 + A×t + B×t²)
+ 402          //    // 使用二次方程求解：B×t² + A×t + (1 - ratio) = 0
+ 403          //    if(ratio >= 1.0f)  // 温度 >= 0°C
+ 404          //    {
+ 405          //        // 正温度范围：使用二次方程求解
+ 406          //        float discriminant = a * a - 4.0f * b * (1.0f - ratio);
+ 407          //        if(discriminant >= 0)
+ 408          //        {
+ 409          //            // 使用正根（因为温度为正）
+ 410          //            temperature = (-a + simple_sqrt(discriminant)) / (2.0f * b);
+ 411          //        }
+ 412          //        else
+ 413          //        {
+ 414          //            // 如果判别式小于0，使用简化公式
+ 415          //            temperature = (ratio - 1.0f) / a;
+ 416          //        }
+ 417          //    }
+ 418          //    else  // 温度 < 0°C（负温度范围）
+ 419          //    {
+ 420          //        // 负温度范围需要更复杂的计算
+ 421          //        // 简化处理：使用线性近似
+ 422          //        temperature = (ratio - 1.0f) / a;
+ 423          //    }
+ 424          //    
+ 425          //    return temperature;
+C51 COMPILER V9.60.7.0   AD7190                                                            11/23/2025 20:29:27 PAGE 8   
+
+ 426          //}
+ 427          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1102    ----
+   CONSTANT SIZE    =     13    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      82
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
