@@ -4,7 +4,9 @@
 
 ## 硬件设计
 
-<!-- 此处预留硬件图片位置 -->
+<img width="1280" height="912" alt="image" src="https://github.com/user-attachments/assets/1a08a1f9-964c-4d49-a57a-0de54081fb9d" />
+<img width="655" height="391" alt="image" src="https://github.com/user-attachments/assets/6df752e4-43e3-4c49-a1e6-479219e9415f" />
+
 
 ### 核心硬件组件
 
@@ -63,40 +65,6 @@
 - **差分电路**：减小噪声干扰
 - **串口通信**：稳定可靠的数据传输
 
-## 项目结构
-
-```
-├── C#上位机/              # C#上位机程序
-│   ├── coal Calorific.sln         # Visual Studio解决方案
-│   ├── coal Calorific.csproj      # C#项目文件
-│   ├── Form1.cs                   # 主界面
-│   ├── CalibrationForm.cs         # 热容量标定
-│   ├── CalibrationResultForm.cs   # 标定结果
-│   ├── CoalAnalysisForm.cs        # 煤炭分析
-│   ├── CoalParametersForm.cs      # 参数设置
-│   ├── CoalResultForm.cs          # 结果显示
-│   ├── DataEntryForm.cs           # 数据录入
-│   ├── DataProcessingForm.cs      # 数据处理
-│   ├── HeatCapacityQueryForm.cs   # 热容量查询
-│   ├── HistoryManager.cs          # 历史记录管理
-│   ├── HistoryQueryForm.cs        # 历史查询
-│   ├── SerialPortManager.cs       # 串口管理
-│   ├── SettingsForm.cs            # 设置
-│   ├── SystemTestForm.cs          # 系统测试
-│   └── CalibrationData.cs         # 标定数据
-├── 单片机程序/            # STC15单片机程序
-│   ├── project.uvproj             # Keil工程文件
-│   ├── main.c                     # 主程序
-│   ├── ad7190.c                   # AD7190驱动
-│   ├── ad7190.h                   # AD7190头文件
-│   ├── README.md                  # 单片机程序说明
-│   ├── 修正说明.md                 # 修正说明
-│   ├── 测量方法说明.md             # 测量方法说明
-│   └── 电路分析.md                 # 电路分析
-└── 煤炭发热量测定仪设计方案 .docx   # 设计方案文档
-```
-
-## 使用方法
 
 ### 下位机
 
@@ -135,7 +103,3 @@
 - 《GB/T 213-2008 煤的发热量测定方法》
 
 ## 开发环境
-
-- **下位机**：Keil uVision 5
-- **上位机**：Visual Studio 2022 / .NET Framework 4.8
-- **单片机**：STC15F2K60S2 @ 11.0592MHz
