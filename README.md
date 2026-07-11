@@ -1,6 +1,6 @@
 # 煤炭发热量测定仪
 
-> 工业仪器仪表类项目（鹤壁天淇仪器实习），按《GB/T 213-2008煤的发热量测定方法》国标设计的煤炭发热量测量仪。
+> 工业仪器仪表类项目，按《GB/T 213-2008煤的发热量测定方法》国标设计的煤炭发热量测量仪。
 
 ## 硬件设计
 
@@ -58,48 +58,18 @@
 3. **数据记录**：记录实验数据和历史查询
 4. **参数设置**：设置实验参数
 
-## 技术特点
-
-- **高精度温度采集**：AD7190 24位ADC + PT1000，实现4位小数精度
-- **惠斯通电桥**：提高电阻测量精度
-- **差分电路**：减小噪声干扰
-- **串口通信**：稳定可靠的数据传输
-
-
 ### 下位机
 
 1. 使用Keil uVision打开`单片机程序/project.uvproj`
 2. 编译生成`project.hex`
 3. 通过STC-ISP下载到STC15F2K60S2单片机
 
-### 上位机
+###展示
+<img width="1080" height="2376" alt="052b8303d15c81206e78653c8f08b018" src="https://github.com/user-attachments/assets/eef30316-122c-4c85-9618-4c55795acbed" />
+<img width="1080" height="1920" alt="57dfa1e029f96e5b427359029dc9a0ad" src="https://github.com/user-attachments/assets/dbc90986-9f92-4118-aa34-827536153960" />
+<img width="1920" height="1080" alt="1b1b4396d9f7116802c65ea73d7477c7" src="https://github.com/user-attachments/assets/5b05e03e-badd-4cc2-a244-c6e52d97c6bd" />
 
-1. 使用Visual Studio打开`C#上位机/coal Calorific.sln`
-2. 编译运行
-3. 连接串口设备
-4. 进行热容量标定和实验测量
 
-## 串口通信协议
 
-### 命令格式
 
-| 命令 | 功能 |
-|------|------|
-| `CA AA BB CC DD` | 点火（继电器吸合3秒） |
-| `15 AA BB CC DD` | 停止点火 |
-| `0E AA BB CC DD` | 启动搅拌 |
-| `18 AA BB CC DD` | 停止搅拌 |
-| `0F AA BB CC DD` | 启动注水 |
-| `19 AA BB CC DD` | 停止注水 |
-| `0C AA BB CC DD` | 启动排水 |
-| `16 AA BB CC DD` | 停止排水 |
 
-### 数据格式
-
-温度数据格式：`T:XX.XXXX`（4位小数精度）
-
-## 参考标准
-
-- 《GB/T 213-2008 煤的发热量测定方法》
-
-## 开发环境
